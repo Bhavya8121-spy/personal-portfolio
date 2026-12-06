@@ -6,19 +6,17 @@ import { ProjectAnimation } from "@/components/project-animation";
 import { getFeaturedProjects } from "@/content/projects";
 import { ArrowRight } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem, FadeIn, SlideUp } from "@/components/animations";
-import { CubeHeroAnimation } from "@/components/cube-hero-animation";
+import { PortfolioHero } from "@/components/portfolio-hero";
 import { StackedWaveforms } from "@/components/stacked-waveforms";
 import { InteractiveTerminal } from "@/components/interactive-terminal";
 import { ProjectSpecs } from "@/components/project-specs";
-import { IntroOverlay } from "@/components/intro-overlay";
 import { SandToSilicon } from "@/components/sand-to-silicon";
 import { SkillKeycaps } from "@/components/skill-keycaps";
 
 export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col relative overflow-x-clip bg-[var(--background)]">
-      <IntroOverlay />
-      <CubeHeroAnimation />
+      <PortfolioHero />
       <SandToSilicon />
 
       <div className="flex-1">

@@ -6,6 +6,8 @@ import { ProjectAnimation } from "@/components/project-animation";
 import { ArrowLeft, ExternalLink, GitBranch } from "lucide-react";
 import { projects, getProject } from "@/content/projects";
 import { ProjectSpecs } from "@/components/project-specs";
+import { SplitReveal, WipeReveal } from "@/components/motion-kit";
+import { FadeIn, ScrollReveal } from "@/components/animations";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -45,23 +47,21 @@ export default async function ProjectPage({ params }: Props) {
         <div className="max-w-4xl mx-auto">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 font-sans text-sm font-medium text-muted-foreground hover:text-foreground transition-colors mb-12"
+            className="group inline-flex items-center gap-2 font-sans text-sm font-medium text-muted-foreground hover:text-foreground transition-colors mb-12"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
             Back to projects
           </Link>
 
           <header className="mb-16">
-            <h1 className="font-display font-light text-4xl md:text-6xl lg:text-7xl leading-[1.1] tracking-tight text-foreground text-balance mb-6">
-              {project.title}
-            </h1>
-            <p className="font-sans text-xl text-muted-foreground leading-relaxed max-w-3xl mb-10">
+            <SplitReveal as="h1" text={project.title} by="letter" stagger={0.035} className="block font-display font-light text-4xl md:text-6xl lg:text-7xl leading-[1.1] tracking-[-0.04em] text-foreground text-balance mb-6" />
+            <FadeIn delay={0.45} className="font-sans text-xl text-muted-foreground leading-relaxed max-w-3xl mb-10">
               {project.shortDescription}
-            </p>
-            <div className="max-w-md">
+            </FadeIn>
+            <FadeIn delay={0.6} className="max-w-md">
               <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-foreground mb-2">Specification</p>
               <ProjectSpecs project={project} maxStack={project.tags.length} wrap className="border-t border-white/[0.07]" />
-            </div>
+            </FadeIn>
           </header>
 
           {(project.link || project.github) && (
@@ -92,15 +92,17 @@ export default async function ProjectPage({ params }: Props) {
           )}
 
           {project.animation && (
-            <ProjectAnimation animation={project.animation} className="mb-10 rounded-2xl border border-border" />
+            <WipeReveal className="mb-10">
+              <ProjectAnimation animation={project.animation} className="rounded-2xl border border-border" />
+            </WipeReveal>
           )}
 
-          <div className="prose prose-neutral max-w-none font-sans text-lg text-muted-foreground leading-relaxed">
+          <ScrollReveal className="prose prose-neutral max-w-none font-sans text-lg text-muted-foreground leading-relaxed">
             <div dangerouslySetInnerHTML={{ __html: project.description }} />
-          </div>
+          </ScrollReveal>
 
           {(project.slug === "rag-engine" || project.slug === "transfer-pathway-optimizer") && (
-            <div className="mt-10"><ProjectDemo kind={project.slug} /></div>
+            <WipeReveal className="mt-10 flex"><ProjectDemo kind={project.slug} /></WipeReveal>
           )}
 
           <footer className="mt-16 pt-12 border-t border-border">

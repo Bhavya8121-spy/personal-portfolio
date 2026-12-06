@@ -232,3 +232,99 @@ html {
 html {
   scroll-behavior: smooth;
 }
+
+/* ───────────── Motion system ───────────── */
+
+/* Spotlight cards: a radial light follows the pointer across the surface and border. */
+.spotlight-card {
+  --mx: 50%;
+  --my: 0%;
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  isolation: isolate;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), border-color .3s;
+}
+.spotlight-card::before,
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s;
+}
+.spotlight-card::before {
+  z-index: -1;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(130, 170, 255, .13), transparent 60%);
+}
+.spotlight-card::after {
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--mx) var(--my), rgba(182, 206, 255, .75), transparent 65%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.spotlight-card:hover::before,
+.spotlight-card:hover::after,
+.spotlight-card:focus-within::before,
+.spotlight-card:focus-within::after { opacity: 1; }
+
+/* Marquee ticker */
+.marquee {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  gap: 2.5rem;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee-row {
+  display: flex;
+  flex-shrink: 0;
+  min-width: 100%;
+  justify-content: space-around;
+  align-items: center;
+  gap: 2.5rem;
+  animation: marquee 38s linear infinite;
+}
+.marquee-reverse .marquee-row { animation-direction: reverse; }
+.marquee:hover .marquee-row { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(calc(-100% - 2.5rem)); } }
+
+/* Hero: lidar-style sweep, scan line and pulsing waypoints */
+@keyframes hero-scan { 0% { transform: translateY(-10%); opacity: 0 } 10%, 85% { opacity: 1 } 100% { transform: translateY(110vh); opacity: 0 } }
+@keyframes hero-sweep { to { transform: rotate(360deg) } }
+@keyframes hero-ping { 0% { transform: scale(.4); opacity: .9 } 100% { transform: scale(2.6); opacity: 0 } }
+@keyframes hero-dash { to { stroke-dashoffset: 0 } }
+@keyframes hero-blink { 50% { opacity: .25 } }
+@keyframes scroll-cue { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(6px) } }
+.hero-scan { animation: hero-scan 6.5s cubic-bezier(.45, 0, .55, 1) infinite; }
+.hero-sweep { animation: hero-sweep 7s linear infinite; }
+.hero-ping { animation: hero-ping 2.4s cubic-bezier(.2, .6, .3, 1) infinite; }
+.hero-route { stroke-dasharray: 6 9; stroke-dashoffset: 600; animation: hero-dash 9s linear infinite; }
+.hero-blink { animation: hero-blink 1.6s steps(2, jump-none) infinite; }
+.scroll-cue { animation: scroll-cue 1.8s ease-in-out infinite; }
+
+/* Shimmer sweep used on primary buttons */
+.shine { position: relative; overflow: hidden; }
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform .7s cubic-bezier(.22, 1, .36, 1);
+}
+.shine:hover::after { transform: translateX(120%); }
+
+/* Animated underline for text links */
+.link-sweep { background: linear-gradient(currentColor 0 0) 0 100% / 0 1px no-repeat; transition: background-size .35s cubic-bezier(.22, 1, .36, 1); }
+.link-sweep:hover { background-size: 100% 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card { transform: none; }
+  .marquee-row { animation: none; }
+  .hero-scan, .hero-sweep, .hero-ping, .hero-route, .hero-blink, .scroll-cue { animation: none; }
+}

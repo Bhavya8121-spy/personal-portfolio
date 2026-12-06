@@ -11,9 +11,12 @@ import { StackedWaveforms } from "@/components/stacked-waveforms";
 import { InteractiveTerminal } from "@/components/interactive-terminal";
 import { ProjectSpecs } from "@/components/project-specs";
 import { ProjectDemo } from "@/components/project-demos";
-import { RoverLab } from "@/components/rover-lab";
 import { SandToSilicon } from "@/components/sand-to-silicon";
 import { SkillKeycaps } from "@/components/skill-keycaps";
+import { RobotMascot } from "@/components/robot-mascot";
+import { Marquee, ScrollLitText, SplitReveal, SpotlightCard, WipeReveal } from "@/components/motion-kit";
+
+const stack = ["Python", "C++", "JavaScript", "React", "Flask", "PostgreSQL", "Docker Compose", "Ollama", "ChromaDB", "Gemini API", "WebSockets", "RAG", "Linux", "Pandas"];
 
 export default function HomePage() {
   return (
@@ -28,17 +31,16 @@ export default function HomePage() {
               <span className="font-mono text-xs font-medium text-[var(--accent)] uppercase tracking-[0.18em]">
                 01 / Selected Work
               </span>
-              <h2 className="font-display font-medium text-3xl md:text-4xl lg:text-5xl text-[var(--foreground)] mt-2 text-balance">
-                Selected Projects
-              </h2>
+              <SplitReveal as="h2" inView text="Selected Projects" className="font-display font-medium text-3xl md:text-4xl lg:text-5xl text-[var(--foreground)] mt-2 text-balance" />
             </ScrollReveal>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {getFeaturedProjects().map((project, index) => (
                 <ScrollReveal key={project.title} delay={index * 0.1} className="group">
+                  <SpotlightCard className="h-full rounded-2xl">
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="block h-full bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-8 transition-all duration-300 hover:border-[var(--accent)]/50 hover:shadow-xl hover:-translate-y-1 flex flex-col"
+                    className="block h-full bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-8 transition-colors duration-300 hover:border-[var(--accent)]/40 flex flex-col"
                   >
                     {project.animation && (
                       <ProjectAnimation animation={project.animation} className="mb-5 rounded-lg" decorative />
@@ -54,9 +56,10 @@ export default function HomePage() {
                       <span className="font-sans text-sm font-medium text-[var(--accent)]">
                         View project
                       </span>
-                      <ArrowRight className="w-4 h-4 text-[var(--accent)]/50 group-hover:text-[var(--accent)] transition-colors" />
+                      <ArrowRight className="w-4 h-4 text-[var(--accent)]/50 group-hover:text-[var(--accent)] group-hover:translate-x-1 transition-all" />
                     </div>
                   </Link>
+                  </SpotlightCard>
                 </ScrollReveal>
               ))}
             </div>
@@ -73,12 +76,15 @@ export default function HomePage() {
           </div>
         </section>
 
-        <RoverLab />
+        <div aria-label="Tools I work with" className="border-b border-[var(--border)] py-6 font-mono text-sm uppercase tracking-[0.14em] text-[#8a91a0]">
+          <Marquee items={stack} />
+        </div>
+
         <section aria-labelledby="inside-projects" className="mx-auto max-w-[1440px] px-6 py-16 md:px-12 lg:px-16">
-          <h2 id="inside-projects" className="mb-8 font-display text-3xl font-medium tracking-tight md:text-5xl">Inside the projects</h2>
+          <SplitReveal as="h2" id="inside-projects" inView text="Inside the projects" className="mb-8 block font-display text-3xl font-medium tracking-tight md:text-5xl" />
           <div className="grid gap-6 lg:grid-cols-2">
-            <ProjectDemo kind="rag-engine" showLink />
-            <ProjectDemo kind="transfer-pathway-optimizer" showLink />
+            <WipeReveal className="flex"><ProjectDemo kind="rag-engine" showLink /></WipeReveal>
+            <WipeReveal className="flex" delay={0.15}><ProjectDemo kind="transfer-pathway-optimizer" showLink /></WipeReveal>
           </div>
         </section>
         <SandToSilicon />
@@ -90,9 +96,7 @@ export default function HomePage() {
               <span className="font-mono text-xs font-medium text-[var(--accent)] uppercase tracking-[0.18em]">
                 Interactive
               </span>
-              <h2 className="font-display font-medium text-3xl md:text-4xl lg:text-5xl text-[var(--foreground)] mt-2 text-balance">
-                Try the terminal
-              </h2>
+              <SplitReveal as="h2" inView text="Try the terminal" className="block font-display font-medium text-3xl md:text-4xl lg:text-5xl text-[var(--foreground)] mt-2 text-balance" />
               <p className="font-sans text-lg text-[var(--muted)] mt-4 max-w-2xl mx-auto leading-relaxed">
                 Type <code className="bg-[var(--muted)]/50 px-2 py-0.5 rounded font-mono text-sm text-[var(--accent)]">help</code> to see commands, or try <code className="bg-[var(--muted)]/50 px-2 py-0.5 rounded font-mono text-sm text-[var(--accent)]">home</code>, <code className="bg-[var(--muted)]/50 px-2 py-0.5 rounded font-mono text-sm text-[var(--accent)]">scroll</code>, <code className="bg-[var(--muted)]/50 px-2 py-0.5 rounded font-mono text-sm text-[var(--accent)]">projects</code>, <code className="bg-[var(--muted)]/50 px-2 py-0.5 rounded font-mono text-sm text-[var(--accent)]">contact</code>, <code className="bg-[var(--muted)]/50 px-2 py-0.5 rounded font-mono text-sm text-[var(--accent)]">about</code>. Press <code className="bg-[var(--muted)]/50 px-2 py-0.5 rounded font-mono text-sm text-[var(--accent)]">Tab</code> for autocomplete.
               </p>
@@ -143,10 +147,10 @@ export default function HomePage() {
 
                   <StaggerItem delay={2}>
                     <SlideUp delay={0.3} distance={16} className="mb-8 max-w-xl">
-                      <p className="font-sans text-lg md:text-xl leading-relaxed tracking-tight text-pretty">
-                        <span className="text-[var(--foreground)]">I build tools that make complex systems easier to inspect and use, from tracing service failures to searching documents with a local language model.</span>{" "}
-                        <span className="text-[#8a91a0]">My projects span AI agent authorization, real-time observability, and practical tools for financial analysis and course planning.</span>
-                      </p>
+                      <ScrollLitText
+                        className="font-sans text-lg md:text-xl leading-relaxed tracking-tight text-pretty text-[var(--foreground)]"
+                        text="I build tools that make complex systems easier to inspect and use, from tracing service failures to searching documents with a local language model. My projects span AI agent authorization, real-time observability, and practical tools for financial analysis and course planning."
+                      />
                     </SlideUp>
                   </StaggerItem>
 
@@ -173,9 +177,7 @@ export default function HomePage() {
               <span className="font-mono text-xs font-medium text-[var(--accent)] uppercase tracking-[0.18em]">
                 03 / Experience & Skills
               </span>
-              <h2 className="font-display font-medium text-3xl md:text-4xl lg:text-5xl text-[var(--foreground)] mt-2 text-balance">
-                Technical skills
-              </h2>
+              <SplitReveal as="h2" inView text="Technical skills" className="block font-display font-medium text-3xl md:text-4xl lg:text-5xl text-[var(--foreground)] mt-2 text-balance" />
             </ScrollReveal>
 
             <ScrollReveal>
@@ -207,9 +209,8 @@ export default function HomePage() {
         <section className="py-20 md:py-28 lg:py-32 px-6 md:px-12 lg:px-16 border-y border-[var(--border)]">
           <div className="max-w-[1440px] mx-auto text-center">
             <ScrollReveal className="mb-12">
-              <h2 className="font-display font-medium text-3xl md:text-4xl lg:text-5xl text-[var(--foreground)] text-balance mb-6">
-                Let&apos;s connect.
-              </h2>
+              <RobotMascot mood="wave" className="mx-auto mb-4 w-24 md:w-28" label="Robot mascot waving" />
+              <SplitReveal as="h2" inView text="Let's connect." by="letter" stagger={0.035} className="block font-display font-medium text-4xl md:text-6xl lg:text-7xl tracking-[-0.05em] text-[var(--foreground)] text-balance mb-6" />
               <p className="font-sans text-lg text-[var(--muted)] max-w-2xl mx-auto leading-relaxed">
                 Have an idea, a question, or just want to say hello? My inbox is always open.
               </p>
@@ -218,7 +219,7 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-8 py-3 bg-[var(--accent)] text-[var(--accent-foreground)] rounded-full font-sans font-medium text-base hover:bg-[var(--accent)]/90 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 transition-all"
+                className="shine group inline-flex items-center gap-2 px-8 py-3 bg-[var(--accent)] text-[var(--accent-foreground)] rounded-full font-sans font-medium text-base hover:bg-[var(--accent)]/90 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 transition-all"
               >
                 Get in touch
                 <ArrowRight className="w-4 h-4" />

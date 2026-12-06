@@ -1,0 +1,23 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+
+// Re-mounts on every navigation, so each page arrives with a short rise-and-fade.
+export default function Template({ children }: { children: React.ReactNode }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      initial={reduce ? false : { opacity: 0, y: 18, filter: "blur(4px)" }}
+      animate={{
+        opacity: 1,
+        y: 0,
+        filter: "blur(0px)",
+        // A leftover transform or filter would trap position:fixed descendants, so clear both.
+        transitionEnd: { filter: "none", transform: "none" },
+      }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}

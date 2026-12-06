@@ -1,7 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/animations";
+import { motion, useReducedMotion } from "framer-motion";
+import { ScrollReveal } from "@/components/animations";
+import { DrawLine, SplitReveal, SpotlightCard } from "@/components/motion-kit";
 import { getNowItems, categoryLabels, categoryOrder, getLastUpdated } from "@/content/now";
 import { BookOpen, Lightbulb, Compass, Sparkles, CheckCircle } from "lucide-react";
 import { MicrobotSwarm } from "@/components/microbot-swarm";
@@ -23,6 +24,7 @@ const categoryColors: Record<string, string> = {
 };
 
 export default function NowPage() {
+  const reduce = useReducedMotion();
   const items = getNowItems();
   const lastUpdated = getLastUpdated();
 
@@ -42,9 +44,7 @@ export default function NowPage() {
             <span className="font-mono text-xs font-medium text-accent uppercase tracking-[0.18em]">
               Now
             </span>
-            <h1 className="font-display font-light text-4xl md:text-6xl lg:text-7xl leading-[1.1] text-foreground mt-4 text-balance">
-              Recent project activity
-            </h1>
+            <SplitReveal as="h1" text="Recent project activity" className="block font-display font-light text-4xl md:text-6xl lg:text-7xl leading-[1.1] tracking-[-0.04em] text-foreground mt-4 text-balance" />
             <p className="font-sans text-lg text-muted-foreground mt-6 max-w-2xl leading-relaxed">
               A snapshot of recent updates across my public GitHub projects.
             </p>
@@ -61,23 +61,35 @@ export default function NowPage() {
             if (categoryItems.length === 0) return null;
 
             return (
-              <StaggerContainer key={category} staggerDelay={0.08} className="mb-16">
+              <div key={category} className="mb-16">
                 <ScrollReveal className="mb-8 flex items-center gap-3">
-                  <div className={`px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wider ${colorClass}`}>
+                  <div className={`shrink-0 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wider ${colorClass}`}>
                     {categoryLabels[category]}
                   </div>
-                  <div className="h-px w-full bg-border" />
+                  <motion.div
+                    className="h-px w-full origin-left bg-border"
+                    initial={reduce ? false : { scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+                  />
                 </ScrollReveal>
-                {categoryItems.map((item, index) => (
-                  <StaggerItem key={item.id} delay={index * 0.03}>
-                    <ScrollReveal delay={index * 0.05}>
-                      <motion.div
-                        className="bg-card border border-border rounded-2xl p-6 md:p-8 transition-all duration-300 hover:border-accent/50"
-                        whileHover={{ y: -2 }}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.4, ease: "easeOut" }}
-                      >
+                <ol className="relative pl-8 md:pl-10">
+                  <DrawLine className="left-[5px] top-3 bottom-3" />
+                  {categoryItems.map((item, index) => (
+                    <motion.li
+                      key={item.id}
+                      className="relative mb-6 last:mb-0"
+                      initial={reduce ? false : { opacity: 0, x: 30 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, margin: "-60px" }}
+                      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: (index % 3) * 0.06 }}
+                    >
+                      <span aria-hidden="true" className="absolute -left-8 top-8 flex size-[11px] md:-left-10">
+                        {index === 0 && <span className="hero-ping absolute inset-0 rounded-full bg-[#82aaff]" />}
+                        <span className="relative size-[11px] rounded-full border-2 border-[#82aaff] bg-[var(--background)]" />
+                      </span>
+                      <SpotlightCard tilt={2} className="bg-card border border-border rounded-2xl p-6 md:p-8 transition-colors duration-300 hover:border-accent/40">
                         <div className="flex flex-col md:flex-row md:items-start gap-6">
                           <div className={`flex-shrink-0 w-12 h-12 rounded-xl ${colorClass} flex items-center justify-center`}>
                             <Icon className="w-6 h-6" />
@@ -89,7 +101,7 @@ export default function NowPage() {
                             <p className="font-sans text-muted-foreground leading-relaxed mb-4">
                               {item.description}
                             </p>
-                            <time dateTime={item.updatedAt} className="font-sans text-xs text-muted-foreground/70">
+                            <time dateTime={item.updatedAt} className="block font-mono text-xs text-muted-foreground/70">
                               Updated {formatDate(item.updatedAt)}
                             </time>
                             {item.link && (
@@ -97,24 +109,19 @@ export default function NowPage() {
                                 href={item.link}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 mt-3 font-sans text-sm font-medium text-accent hover:text-accent/80 transition-colors"
+                                className="group inline-flex items-center gap-1 mt-3 font-sans text-sm font-medium text-accent"
                               >
-                                View on GitHub
-                                <motion.span
-                                  animate={{ x: [0, 3, 0] }}
-                                  transition={{ duration: 1.5, repeat: Infinity }}
-                                >
-                                  →
-                                </motion.span>
+                                <span className="link-sweep">View on GitHub</span>
+                                <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
                               </a>
                             )}
                           </div>
                         </div>
-                      </motion.div>
-                    </ScrollReveal>
-                  </StaggerItem>
-                ))}
-              </StaggerContainer>
+                      </SpotlightCard>
+                    </motion.li>
+                  ))}
+                </ol>
+              </div>
             );
           })}
 

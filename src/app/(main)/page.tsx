@@ -10,6 +10,7 @@ import { PortfolioHero } from "@/components/portfolio-hero";
 import { StackedWaveforms } from "@/components/stacked-waveforms";
 import { InteractiveTerminal } from "@/components/interactive-terminal";
 import { ProjectSpecs } from "@/components/project-specs";
+import { ProjectDemo } from "@/components/project-demos";
 import { SandToSilicon } from "@/components/sand-to-silicon";
 import { SkillKeycaps } from "@/components/skill-keycaps";
 
@@ -17,34 +18,10 @@ export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col relative overflow-x-clip bg-[var(--background)]">
       <PortfolioHero />
-      <SandToSilicon />
 
       <div className="flex-1">
-        {/* Interactive Terminal Section */}
-        <section id="home-terminal" className="scroll-mt-16 py-20 md:py-28 lg:py-32 px-6 md:px-12 lg:px-16 border-y border-[var(--border)]">
-          <div className="max-w-[1440px] mx-auto">
-            <ScrollReveal className="mb-12 text-center">
-              <span className="font-mono text-xs font-medium text-[var(--accent)] uppercase tracking-[0.18em]">
-                Interactive
-              </span>
-              <h2 className="font-display font-medium text-3xl md:text-4xl lg:text-5xl text-[var(--foreground)] mt-2 text-balance">
-                Try the terminal
-              </h2>
-              <p className="font-sans text-lg text-[var(--muted)] mt-4 max-w-2xl mx-auto leading-relaxed">
-                Type <code className="bg-[var(--muted)]/50 px-2 py-0.5 rounded font-mono text-sm text-[var(--accent)]">help</code> to see commands, or try <code className="bg-[var(--muted)]/50 px-2 py-0.5 rounded font-mono text-sm text-[var(--accent)]">home</code>, <code className="bg-[var(--muted)]/50 px-2 py-0.5 rounded font-mono text-sm text-[var(--accent)]">scroll</code>, <code className="bg-[var(--muted)]/50 px-2 py-0.5 rounded font-mono text-sm text-[var(--accent)]">projects</code>, <code className="bg-[var(--muted)]/50 px-2 py-0.5 rounded font-mono text-sm text-[var(--accent)]">contact</code>, <code className="bg-[var(--muted)]/50 px-2 py-0.5 rounded font-mono text-sm text-[var(--accent)]">about</code>. Press <code className="bg-[var(--muted)]/50 px-2 py-0.5 rounded font-mono text-sm text-[var(--accent)]">Tab</code> for autocomplete.
-              </p>
-            </ScrollReveal>
-
-            <div className="max-w-2xl mx-auto">
-              <ScrollReveal delay={0.2}>
-                <InteractiveTerminal autoRun="help" />
-              </ScrollReveal>
-            </div>
-          </div>
-        </section>
-
         {/* Selected Work Section */}
-        <section className="py-20 md:py-28 lg:py-32 px-6 md:px-12 lg:px-16 border-y border-[var(--border)]">
+        <section id="selected-work" className="scroll-mt-16 py-20 md:py-28 lg:py-32 px-6 md:px-12 lg:px-16 border-y border-[var(--border)]">
           <div className="max-w-[1440px] mx-auto">
             <ScrollReveal className="mb-16">
               <span className="font-mono text-xs font-medium text-[var(--accent)] uppercase tracking-[0.18em]">
@@ -91,6 +68,38 @@ export default function HomePage() {
                 View all projects
                 <ArrowRight className="w-4 h-4" />
               </Link>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="inside-projects" className="mx-auto max-w-[1440px] px-6 py-16 md:px-12 lg:px-16">
+          <h2 id="inside-projects" className="mb-8 font-display text-3xl font-medium tracking-tight md:text-5xl">Inside the projects</h2>
+          <div className="grid gap-6 lg:grid-cols-2">
+            <ProjectDemo kind="rag-engine" showLink />
+            <ProjectDemo kind="transfer-pathway-optimizer" showLink />
+          </div>
+        </section>
+        <SandToSilicon />
+
+        {/* Interactive Terminal Section */}
+        <section id="home-terminal" className="scroll-mt-16 py-20 md:py-28 lg:py-32 px-6 md:px-12 lg:px-16 border-y border-[var(--border)]">
+          <div className="max-w-[1440px] mx-auto">
+            <ScrollReveal className="mb-12 text-center">
+              <span className="font-mono text-xs font-medium text-[var(--accent)] uppercase tracking-[0.18em]">
+                Interactive
+              </span>
+              <h2 className="font-display font-medium text-3xl md:text-4xl lg:text-5xl text-[var(--foreground)] mt-2 text-balance">
+                Try the terminal
+              </h2>
+              <p className="font-sans text-lg text-[var(--muted)] mt-4 max-w-2xl mx-auto leading-relaxed">
+                Type <code className="bg-[var(--muted)]/50 px-2 py-0.5 rounded font-mono text-sm text-[var(--accent)]">help</code> to see commands, or try <code className="bg-[var(--muted)]/50 px-2 py-0.5 rounded font-mono text-sm text-[var(--accent)]">home</code>, <code className="bg-[var(--muted)]/50 px-2 py-0.5 rounded font-mono text-sm text-[var(--accent)]">scroll</code>, <code className="bg-[var(--muted)]/50 px-2 py-0.5 rounded font-mono text-sm text-[var(--accent)]">projects</code>, <code className="bg-[var(--muted)]/50 px-2 py-0.5 rounded font-mono text-sm text-[var(--accent)]">contact</code>, <code className="bg-[var(--muted)]/50 px-2 py-0.5 rounded font-mono text-sm text-[var(--accent)]">about</code>. Press <code className="bg-[var(--muted)]/50 px-2 py-0.5 rounded font-mono text-sm text-[var(--accent)]">Tab</code> for autocomplete.
+              </p>
+            </ScrollReveal>
+
+            <div className="max-w-2xl mx-auto">
+              <ScrollReveal delay={0.2}>
+                <InteractiveTerminal autoRun="help" />
+              </ScrollReveal>
             </div>
           </div>
         </section>

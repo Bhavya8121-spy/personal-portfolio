@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ProjectDemo } from "@/components/project-demos";
 import { ProjectAnimation } from "@/components/project-animation";
 import { ArrowLeft, ExternalLink, GitBranch } from "lucide-react";
 import { projects, getProject } from "@/content/projects";
@@ -97,6 +98,10 @@ export default async function ProjectPage({ params }: Props) {
           <div className="prose prose-neutral max-w-none font-sans text-lg text-muted-foreground leading-relaxed">
             <div dangerouslySetInnerHTML={{ __html: project.description }} />
           </div>
+
+          {(project.slug === "rag-engine" || project.slug === "transfer-pathway-optimizer") && (
+            <div className="mt-10"><ProjectDemo kind={project.slug} /></div>
+          )}
 
           <footer className="mt-16 pt-12 border-t border-border">
             <Link

@@ -75,7 +75,7 @@ export function PortfolioHero() {
         className="absolute bottom-6 right-6 grid size-11 place-items-center rounded-full border border-white/30 bg-black/60 hover:border-white motion-reduce:hidden">
         {playing ? <Pause size={16} /> : <Play size={16} />}
       </button>
-      <a href="#home-terminal" aria-label="Scroll to the interactive terminal" className="absolute bottom-6 left-1/2 hidden size-11 -translate-x-1/2 place-items-center rounded-full text-[#b7bdca] hover:text-white lg:grid">
+      <a href="#selected-work" aria-label="Scroll to selected projects" className="absolute bottom-6 left-1/2 hidden size-11 -translate-x-1/2 place-items-center rounded-full text-[#b7bdca] hover:text-white lg:grid">
         <ArrowDown className="size-5" aria-hidden="true" />
       </a>
     </section>

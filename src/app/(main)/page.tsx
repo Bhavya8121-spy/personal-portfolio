@@ -11,6 +11,7 @@ import { StackedWaveforms } from "@/components/stacked-waveforms";
 import { InteractiveTerminal } from "@/components/interactive-terminal";
 import { ProjectSpecs } from "@/components/project-specs";
 import { ProjectDemo } from "@/components/project-demos";
+import { RoverLab } from "@/components/rover-lab";
 import { SandToSilicon } from "@/components/sand-to-silicon";
 import { SkillKeycaps } from "@/components/skill-keycaps";
 
@@ -45,7 +46,7 @@ export default function HomePage() {
                     <h3 className="font-display font-medium text-xl md:text-2xl tracking-tight text-[var(--foreground)] mb-2 group-hover:text-[var(--accent)] transition-colors">
                       {project.title}
                     </h3>
-                    <p className="font-sans text-[var(--muted)] leading-relaxed mb-6 line-clamp-3 flex-1">
+                    <p className="font-sans text-[var(--muted-foreground)] leading-relaxed mb-6 line-clamp-3 flex-1">
                       {project.shortDescription}
                     </p>
                     <ProjectSpecs project={project} className="mb-6" />
@@ -72,6 +73,7 @@ export default function HomePage() {
           </div>
         </section>
 
+        <RoverLab />
         <section aria-labelledby="inside-projects" className="mx-auto max-w-[1440px] px-6 py-16 md:px-12 lg:px-16">
           <h2 id="inside-projects" className="mb-8 font-display text-3xl font-medium tracking-tight md:text-5xl">Inside the projects</h2>
           <div className="grid gap-6 lg:grid-cols-2">

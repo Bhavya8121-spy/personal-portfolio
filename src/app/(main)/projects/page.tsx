@@ -1,5 +1,6 @@
 "use client";
 
+import { ProjectFilm } from "@/components/project-film";
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
@@ -40,8 +41,8 @@ export default function ProjectsPage() {
   return (
     <div className="min-h-screen">
       <section className="py-20 px-6 md:py-32">
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-16">
+        <div className="max-w-7xl mx-auto mb-16 grid items-center gap-6 md:grid-cols-2">
+          <div>
             <motion.span
               initial={reduce ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -59,6 +60,7 @@ export default function ProjectsPage() {
               Explore my work in AI reliability, observability, local document search, and data analysis.
             </motion.p>
           </div>
+          <ProjectFilm name="orbit" />
         </div>
 
         <div aria-label="Technologies used across projects" className="mb-20 border-y border-[var(--border)] py-5 font-mono text-xs uppercase tracking-[0.16em] text-[#8a91a0]">

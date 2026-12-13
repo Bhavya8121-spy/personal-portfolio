@@ -1,6 +1,7 @@
 "use client";
 
 import { profile } from "@/content/profile";
+import { ProjectFilm } from "@/components/project-film";
 import Link from "next/link";
 import { ProjectAnimation } from "@/components/project-animation";
 import { getFeaturedProjects } from "@/content/projects";
@@ -27,11 +28,14 @@ export default function HomePage() {
         {/* Selected Work Section */}
         <section id="selected-work" className="scroll-mt-16 py-20 md:py-28 lg:py-32 px-6 md:px-12 lg:px-16 border-y border-[var(--border)]">
           <div className="max-w-[1440px] mx-auto">
-            <ScrollReveal className="mb-16">
-              <span className="font-mono text-xs font-medium text-[var(--accent)] uppercase tracking-[0.18em]">
-                01 / Selected Work
-              </span>
-              <SplitReveal as="h2" inView text="Selected Projects" className="font-display font-medium text-3xl md:text-4xl lg:text-5xl text-[var(--foreground)] mt-2 text-balance" />
+            <ScrollReveal className="mb-10 grid items-center md:grid-cols-2">
+              <div>
+                <span className="font-mono text-xs font-medium text-[var(--accent)] uppercase tracking-[0.18em]">
+                  01 / Selected Work
+                </span>
+                <SplitReveal as="h2" inView text="Selected Projects" className="font-display font-medium text-3xl md:text-4xl lg:text-5xl text-[var(--foreground)] mt-2 text-balance" />
+              </div>
+              <ProjectFilm name="signal" />
             </ScrollReveal>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">

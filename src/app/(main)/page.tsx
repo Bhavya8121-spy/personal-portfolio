@@ -1,21 +1,18 @@
 "use client";
 
 import { profile } from "@/content/profile";
-import { ProjectFilm } from "@/components/project-film";
 import Link from "next/link";
-import { ProjectAnimation } from "@/components/project-animation";
-import { getFeaturedProjects } from "@/content/projects";
+import { ProjectGallery } from "@/components/project-gallery";
 import { ArrowRight } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem, FadeIn, SlideUp } from "@/components/animations";
 import { PortfolioHero } from "@/components/portfolio-hero";
 import { StackedWaveforms } from "@/components/stacked-waveforms";
 import { InteractiveTerminal } from "@/components/interactive-terminal";
-import { ProjectSpecs } from "@/components/project-specs";
 import { ProjectDemo } from "@/components/project-demos";
 import { SandToSilicon } from "@/components/sand-to-silicon";
 import { SkillKeycaps } from "@/components/skill-keycaps";
 import { RobotMascot } from "@/components/robot-mascot";
-import { Marquee, ScrollLitText, SplitReveal, SpotlightCard, WipeReveal } from "@/components/motion-kit";
+import { Marquee, ScrollLitText, SplitReveal, WipeReveal } from "@/components/motion-kit";
 
 const stack = ["Python", "C++", "JavaScript", "React", "Flask", "PostgreSQL", "Docker Compose", "Ollama", "ChromaDB", "Gemini API", "WebSockets", "RAG", "Linux", "Pandas"];
 
@@ -28,50 +25,19 @@ export default function HomePage() {
         {/* Selected Work Section */}
         <section id="selected-work" className="scroll-mt-16 py-20 md:py-28 lg:py-32 px-6 md:px-12 lg:px-16 border-y border-[var(--border)]">
           <div className="max-w-[1440px] mx-auto">
-            <ScrollReveal className="mb-10 grid items-center md:grid-cols-2">
-              <div>
-                <span className="font-mono text-xs font-medium text-[var(--accent)] uppercase tracking-[0.18em]">
-                  01 / Selected Work
-                </span>
-                <SplitReveal as="h2" inView text="Selected Projects" className="font-display font-medium text-3xl md:text-4xl lg:text-5xl text-[var(--foreground)] mt-2 text-balance" />
-              </div>
-              <ProjectFilm name="signal" />
+            <ScrollReveal className="mb-16">
+              <span className="font-mono text-xs font-medium text-[var(--accent)] uppercase tracking-[0.18em]">
+                01 / Selected Work
+              </span>
+              <SplitReveal as="h2" inView text="Selected Projects" className="font-display font-medium text-3xl md:text-4xl lg:text-5xl text-[var(--foreground)] mt-2 text-balance" />
             </ScrollReveal>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {getFeaturedProjects().map((project, index) => (
-                <ScrollReveal key={project.title} delay={index * 0.1} className="group">
-                  <SpotlightCard className="h-full rounded-2xl">
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    className="block h-full bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-8 transition-colors duration-300 hover:border-[var(--accent)]/40 flex flex-col"
-                  >
-                    {project.animation && (
-                      <ProjectAnimation animation={project.animation} className="mb-5 rounded-lg" decorative />
-                    )}
-                    <h3 className="font-display font-medium text-xl md:text-2xl tracking-tight text-[var(--foreground)] mb-2 group-hover:text-[var(--accent)] transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="font-sans text-[var(--muted-foreground)] leading-relaxed mb-6 line-clamp-3 flex-1">
-                      {project.shortDescription}
-                    </p>
-                    <ProjectSpecs project={project} className="mb-6" />
-                    <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between mt-auto">
-                      <span className="font-sans text-sm font-medium text-[var(--accent)]">
-                        View project
-                      </span>
-                      <ArrowRight className="w-4 h-4 text-[var(--accent)]/50 group-hover:text-[var(--accent)] group-hover:translate-x-1 transition-all" />
-                    </div>
-                  </Link>
-                  </SpotlightCard>
-                </ScrollReveal>
-              ))}
-            </div>
+            <ProjectGallery />
 
             <div className="text-center mt-16">
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-2 px-8 py-3 border border-[var(--border)] rounded-full font-sans font-medium text-base text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--foreground)] hover:bg-[var(--muted)]/10 transition-all"
+                className="inline-flex items-center gap-2 px-8 py-3 border border-[var(--border)] rounded-full font-sans font-medium text-base text-muted-foreground hover:text-[var(--foreground)] hover:border-[var(--foreground)] hover:bg-[var(--muted)]/10 transition-all"
               >
                 View all projects
                 <ArrowRight className="w-4 h-4" />

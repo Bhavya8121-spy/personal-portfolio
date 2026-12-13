@@ -1,6 +1,6 @@
 "use client";
 
-import { ProjectFilm } from "@/components/project-film";
+import { StackPanel } from "@/components/project-gallery";
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
@@ -41,8 +41,8 @@ export default function ProjectsPage() {
   return (
     <div className="min-h-screen">
       <section className="py-20 px-6 md:py-32">
-        <div className="max-w-7xl mx-auto mb-16 grid items-center gap-6 md:grid-cols-2">
-          <div>
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-16">
             <motion.span
               initial={reduce ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -60,7 +60,6 @@ export default function ProjectsPage() {
               Explore my work in AI reliability, observability, local document search, and data analysis.
             </motion.p>
           </div>
-          <ProjectFilm name="orbit" />
         </div>
 
         <div aria-label="Technologies used across projects" className="mb-20 border-y border-[var(--border)] py-5 font-mono text-xs uppercase tracking-[0.16em] text-[#8a91a0]">
@@ -71,20 +70,13 @@ export default function ProjectsPage() {
           {/* Featured */}
           <div className="mb-24">
             <SplitReveal as="h2" inView text="Featured" className="mb-10 block font-display font-medium text-2xl text-foreground" />
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="space-y-10">
               {featuredProjects.map((project, index) => (
-                <motion.div
-                  key={project.slug}
-                  className={index === 0 ? "lg:col-span-2" : undefined}
-                  initial={reduce ? false : { opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.8, ease, delay: (index % 2) * 0.1 }}
-                >
+                <StackPanel key={project.slug} index={index} last={index === featuredProjects.length - 1}>
                   <SpotlightCard tilt={index === 0 ? 2 : 4} className="rounded-2xl h-full">
                     <Link
                       href={`/projects/${project.slug}`}
-                      className={`group grid h-full overflow-hidden rounded-2xl border border-border bg-card transition-colors duration-300 hover:border-accent/40 ${index === 0 ? "lg:grid-cols-[1.4fr_1fr]" : ""}`}
+                      className={`group grid h-full overflow-hidden rounded-2xl border border-border bg-card transition-colors duration-300 hover:border-accent/40 lg:grid-cols-[1.4fr_1fr]`}
                     >
                       <div className="overflow-hidden [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-[1.04]">
                         <Thumb project={project} />
@@ -103,7 +95,7 @@ export default function ProjectsPage() {
                       </div>
                     </Link>
                   </SpotlightCard>
-                </motion.div>
+                </StackPanel>
               ))}
             </div>
           </div>

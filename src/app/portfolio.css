@@ -328,3 +328,10 @@ html {
   .marquee-row { animation: none; }
   .hero-scan, .hero-sweep, .hero-ping, .hero-route, .hero-blink, .scroll-cue { animation: none; }
 }
+
+@media (min-width: 1024px) and (min-height: 740px) and (prefers-reduced-motion: no-preference) {
+  .project-stack-panel:not(:focus-within) {
+    position: sticky;
+    top: 7rem;
+  }
+}

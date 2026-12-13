@@ -51,7 +51,7 @@ export default function HomePage() {
         </div>
 
         <section aria-labelledby="inside-projects" className="mx-auto max-w-[1440px] px-6 py-16 md:px-12 lg:px-16">
-          <SplitReveal as="h2" id="inside-projects" inView text="Inside the projects" className="mb-8 block font-display text-3xl font-medium tracking-tight md:text-5xl" />
+          <SplitReveal as="h2" id="inside-projects" inView text="Inside the projects" className="scroll-mt-24 mb-8 block font-display text-3xl font-medium tracking-tight md:text-5xl" />
           <div className="grid gap-6 lg:grid-cols-2">
             <WipeReveal className="flex"><ProjectDemo kind="rag-engine" showLink /></WipeReveal>
             <WipeReveal className="flex" delay={0.15}><ProjectDemo kind="transfer-pathway-optimizer" showLink /></WipeReveal>

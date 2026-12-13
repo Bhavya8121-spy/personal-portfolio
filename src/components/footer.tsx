@@ -1,6 +1,6 @@
 import { profile } from "@/content/profile";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
+import { ArrowUp } from "lucide-react";
 
 const socialLinks = [
   { name: "Email", href: `mailto:${profile.email}`, ariaLabel: "Send an email" },
@@ -20,8 +20,8 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-muted/30" role="contentinfo">
       <div className="max-w-7xl mx-auto px-6 py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12">
-          <div className="md:col-span-2">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+          <div className="col-span-2">
             <Link
               href="/"
               className="font-display font-medium text-xl text-foreground hover:text-accent transition-colors duration-200 inline-block mb-4"
@@ -79,6 +79,7 @@ export function Footer() {
           <p className="font-sans text-sm text-muted-foreground">
             © {profile.name}
           </p>
+          <a href="#main" className="group inline-flex items-center gap-2 py-2 text-sm text-[#ffd29c]">Back to top <ArrowUp size={16} className="motion-safe:transition-transform group-hover:-translate-y-1" /></a>
         </div>
       </div>
     </footer>

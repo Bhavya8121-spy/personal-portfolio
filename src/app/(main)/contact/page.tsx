@@ -38,41 +38,40 @@ export default function ContactPage() {
         animate={reduce ? undefined : { scale: [1, 1.15, 1], opacity: [0.7, 1, 0.7] }}
         transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
       />
-      <section className="py-20 px-6 md:py-32">
+      <section className="py-10 px-6 md:py-16">
         <div className="max-w-4xl mx-auto">
           <div className="mb-14 text-center">
             <motion.div
               initial={reduce ? false : { opacity: 0, y: 30, scale: 0.8 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ type: "spring", stiffness: 160, damping: 14, delay: 0.3 }}
-              className="mx-auto mb-6 w-28 md:w-32"
+              className="mx-auto mb-6 w-20 md:w-24"
             >
               <RobotMascot mood={copied ? "happy" : "wave"} label={copied ? "Robot mascot cheering" : "Robot mascot waving hello"} />
             </motion.div>
             <motion.span initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} className="font-mono text-xs font-medium text-accent uppercase tracking-[0.18em]">
               Contact
             </motion.span>
-            <SplitReveal as="h1" text="Let's Connect" by="letter" stagger={0.04} delay={0.1} className="block font-display font-light text-5xl md:text-7xl lg:text-8xl leading-[1.05] tracking-[-0.05em] text-foreground mt-4" />
+            <SplitReveal as="h1" text="Let's talk." by="letter" stagger={0.04} delay={0.1} className="block font-display font-light text-5xl md:text-7xl lg:text-8xl leading-[1.05] tracking-[-0.05em] text-foreground mt-4" />
             <motion.p
               initial={reduce ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease, delay: 0.55 }}
               className="font-sans text-lg text-muted-foreground mt-6 max-w-2xl mx-auto leading-relaxed"
             >
-              Have an idea, a question, or just want to say hello? My inbox is always open.
-              Email me directly or connect on LinkedIn.
+              For project questions, collaboration or opportunities, email me or connect on LinkedIn.
             </motion.p>
 
             <motion.div
               initial={reduce ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease, delay: 0.7 }}
-              className="mt-8 inline-flex items-center gap-1 rounded-full border border-border bg-card/80 p-1 pl-5 backdrop-blur"
+              className="mt-6 inline-flex max-w-full flex-col items-center gap-3 rounded-2xl border border-border bg-card/80 p-3 sm:flex-row sm:rounded-full sm:p-1 sm:pl-5"
             >
-              <span className="font-mono text-sm text-foreground">{profile.email}</span>
+              <a className="break-all font-mono text-sm text-[#ffd29c] hover:underline" href={`mailto:${profile.email}`}>{profile.email}</a>
               <button
                 onClick={copyEmail}
-                className="relative ml-2 inline-flex h-9 w-[6.5rem] items-center justify-center gap-1.5 overflow-hidden rounded-full bg-[#f2f3f6] text-[13px] font-semibold text-[#05090C] transition-colors hover:bg-white"
+                className="relative inline-flex h-11 w-[6.5rem] items-center justify-center gap-1.5 overflow-hidden rounded-full bg-[#f2f3f6] text-[13px] font-semibold text-[#05090C] transition-colors hover:bg-white"
               >
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span

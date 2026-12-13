@@ -112,7 +112,7 @@ export function ProjectGallery() {
       <div aria-live="polite" aria-atomic="true">
         <motion.div key={current.slug} initial={reduce ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.32 }}
-          className="mx-auto mt-6 grid max-w-3xl gap-6 md:grid-cols-[1.2fr_1fr]">
+          className="mx-auto mt-6 grid min-h-52 max-w-3xl md:min-h-40 gap-6 md:grid-cols-[1.2fr_1fr]">
           <div>
             <Link href={`/projects/${current.slug}`} className="group inline-flex items-start gap-2 hover:text-accent">
               <h3 className="text-2xl font-medium tracking-tight md:text-3xl">{current.title}</h3>
@@ -120,7 +120,7 @@ export function ProjectGallery() {
             </Link>
             <p className="mt-3 text-muted-foreground">{current.shortDescription}</p>
           </div>
-          <ProjectSpecs project={current} />
+          <ProjectSpecs project={current} wrap />
         </motion.div>
       </div>
     </div>

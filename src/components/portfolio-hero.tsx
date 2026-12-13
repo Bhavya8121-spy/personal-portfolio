@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { profile } from "@/content/profile";
@@ -17,6 +17,7 @@ const SENSOR = { x: 985, y: 432 };
 
 export function PortfolioHero() {
   const reduce = useReducedMotion();
+  const [hidePreview, setHidePreview] = useState(false);
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
 
@@ -178,9 +179,12 @@ export function PortfolioHero() {
             <div className="mt-2 flex flex-wrap gap-x-4">
               {featured.slice(0, 2).map(project => (
                 <Link key={project.slug} href={`/projects/${project.slug}`}
+                  onFocus={() => setHidePreview(false)}
+                  onPointerEnter={() => setHidePreview(false)}
+                  onKeyDown={event => { if (event.key === "Escape") setHidePreview(true); }}
                   className="group relative inline-flex min-h-11 items-center gap-1 text-sm text-[#bdd2ff] underline decoration-[#bdd2ff]/40 underline-offset-4 hover:text-white">
                   {project.title}<ArrowRight aria-hidden="true" className="size-3.5 -rotate-45" />
-                  {project.animation && (
+                  {project.animation && !hidePreview && (
                     <span aria-hidden="true" className="pointer-events-none absolute bottom-full left-0 z-10 hidden w-60 translate-y-3 overflow-hidden rounded-xl border border-white/20 bg-[#10141b] opacity-0 shadow-2xl motion-safe:transition-all group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 md:block">
                       <span className="block aspect-video bg-cover" style={{ backgroundImage: `url(${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/media/projects/${project.animation.asset}.png)` }} />
                       <span className="block p-3 text-xs leading-relaxed text-white">{project.shortDescription}</span>

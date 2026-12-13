@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useSpring, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { getFeaturedProjects } from "@/content/projects";
 import { ProjectAnimation } from "./project-animation";
@@ -15,6 +15,9 @@ const wrap = (i: number) => ((i % count) + count) % count;
 export function ProjectGallery() {
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
+  const origin = useRef<number | null>(null);
+  const dragged = useRef(false);
+  const offsetX = useSpring(0, { stiffness: 400, damping: 34 });
   const current = projects[index];
   const move = (step: number) => setIndex(i => wrap(i + step));
   const controls = "grid size-12 place-items-center rounded-full border border-border hover:text-background hover:bg-foreground focus-visible:outline-accent transition-colors";
@@ -51,20 +54,42 @@ export function ProjectGallery() {
               className="absolute w-[80%] md:w-[57%]"
             >
               <motion.div
-                drag={active ? "x" : false}
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={reduce ? 0 : 0.25}
-                dragMomentum={false}
-                onDragEnd={(_, { offset, velocity }) => {
-                  if (Math.abs(offset.x) > 40 || Math.abs(velocity.x) > 450)
-                    move(offset.x < 0 ? 1 : -1);
-                }}
+                style={{ x: active && !reduce ? offsetX : 0 }}
                 className="relative touch-pan-y select-none overflow-hidden rounded-xl border border-white/20 bg-card shadow-2xl md:rounded-2xl"
               >
                 {project.animation && <ProjectAnimation animation={project.animation} decorative className="pointer-events-none" />}
                 {active ? (
                   <Link href={`/projects/${project.slug}`} draggable={false} aria-label={`Open ${project.title}`}
-                    className="absolute inset-0 cursor-grab active:cursor-grabbing focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent" />
+                    onPointerDown={event => {
+                      if (!event.isPrimary || event.button !== 0) return;
+                      dragged.current = false;
+                      origin.current = event.clientX;
+                      event.currentTarget.setPointerCapture(event.pointerId);
+                    }}
+                    onPointerMove={event => {
+                      if (origin.current === null || !event.isPrimary) return;
+                      const dx = event.clientX - origin.current;
+                      if (Math.abs(dx) > 8) dragged.current = true;
+                      offsetX.set(dx * 0.3);
+                    }}
+                    onPointerUp={event => {
+                      if (origin.current === null || !event.isPrimary) return;
+                      const dx = event.clientX - origin.current;
+                      origin.current = null;
+                      offsetX.set(0);
+                      if (Math.abs(dx) > 36) {
+                        dragged.current = true;
+                        move(dx < 0 ? 1 : -1);
+                      }
+                    }}
+                    onPointerCancel={() => {
+                      origin.current = null;
+                      offsetX.set(0);
+                    }}
+                    onClick={event => {
+                      if (dragged.current && event.detail > 0) event.preventDefault();
+                    }}
+                    className="absolute inset-0 touch-pan-y cursor-grab active:cursor-grabbing focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent" />
                 ) : (
                   <button type="button" aria-label={`Show ${project.title}`} tabIndex={-1}
                     className="absolute inset-0 cursor-pointer hover:bg-white/10" onClick={() => setIndex(i)} />

@@ -44,7 +44,7 @@ export function ProjectSpecs({
           className="flex items-baseline justify-between gap-6 border-t border-white/[0.07] py-2 first:border-t-0"
         >
           <dt className="shrink-0 text-[#8a91a0]">{label}</dt>
-          <dd className={cn("text-right text-[#d3d7e0]", wrap ? "text-pretty" : "truncate")}>{value}</dd>
+          <dd className={cn("text-right text-[#d3d7e0]", wrap ? "min-w-0 text-pretty [overflow-wrap:anywhere]" : "truncate")}>{value}</dd>
         </div>
       ))}
     </dl>

@@ -30,26 +30,19 @@ export default function NowPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Microbot swarm - hero */}
-      <section className="relative overflow-hidden px-6 pt-20 md:pt-24">
-        <div className="mx-auto max-w-7xl">
-          <MicrobotSwarm className="h-[520px] md:h-[620px] lg:h-[700px]" />
-        </div>
-      </section>
-
       {/* Now Content */}
-      <section className="py-20 px-6 md:py-32">
+      <section className="py-12 px-6 md:py-20">
         <div className="max-w-4xl mx-auto">
-          <ScrollReveal className="mb-16">
+          <ScrollReveal className="mb-12">
             <span className="font-mono text-xs font-medium text-accent uppercase tracking-[0.18em]">
               Now
             </span>
             <SplitReveal as="h1" text="Recent project activity" className="block font-display font-light text-4xl md:text-6xl lg:text-7xl leading-[1.1] tracking-[-0.04em] text-foreground mt-4 text-balance" />
             <p className="font-sans text-lg text-muted-foreground mt-6 max-w-2xl leading-relaxed">
-              A snapshot of recent updates across my public GitHub projects.
+              What I’ve been building, with links to the code.
             </p>
-            <p className="font-sans text-sm text-muted-foreground mt-4">
-              Latest repository update {lastUpdated}
+            <p className="font-mono text-xs text-[#ffd29c] mt-4">
+              Snapshot updated {lastUpdated}
             </p>
           </ScrollReveal>
 
@@ -80,8 +73,8 @@ export default function NowPage() {
                     <motion.li
                       key={item.id}
                       className="relative mb-6 last:mb-0"
-                      initial={reduce ? false : { opacity: 0, x: 30 }}
-                      whileInView={{ opacity: 1, x: 0 }}
+                      initial={reduce ? false : { opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: "-60px" }}
                       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: (index % 3) * 0.06 }}
                     >
@@ -101,7 +94,7 @@ export default function NowPage() {
                             <p className="font-sans text-muted-foreground leading-relaxed mb-4">
                               {item.description}
                             </p>
-                            <time dateTime={item.updatedAt} className="block font-mono text-xs text-muted-foreground/70">
+                            <time dateTime={item.updatedAt} className="block font-mono text-xs text-muted-foreground">
                               Updated {formatDate(item.updatedAt)}
                             </time>
                             {item.link && (
@@ -125,6 +118,10 @@ export default function NowPage() {
             );
           })}
 
+          <section className="border-t border-border pt-10">
+            <h2 className="font-mono text-xs uppercase tracking-widest text-[#ffd29c]">Motion study / Microbot swarm</h2>
+            <MicrobotSwarm className="h-[380px] md:h-[520px]" />
+          </section>
         </div>
       </section>
     </div>

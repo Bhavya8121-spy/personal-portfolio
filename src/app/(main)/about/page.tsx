@@ -27,7 +27,7 @@ const aboutSections = [
 const stats = [
   { label: "GPA", value: 4.0, decimals: 1 },
   { label: "Expected graduation", value: 2028, decimals: 0 },
-  { label: "Public projects", value: projects.length, decimals: 0 },
+  { label: "Portfolio projects", value: projects.length, decimals: 0 },
 ];
 
 export default function AboutPage() {
@@ -40,7 +40,7 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-screen">
-      <section className="py-20 md:py-28 lg:py-32 px-6 md:px-12 lg:px-16 border-b border-[var(--border)]">
+      <section className="py-12 md:py-20 px-6 md:px-12 lg:px-16 border-b border-[var(--border)]">
         <div className="max-w-[1440px] mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="lg:pl-8 lg:order-2">
@@ -49,19 +49,19 @@ export default function AboutPage() {
               </motion.span>
               <SplitReveal
                 as="h1"
-                text="Curiosity as a compass."
+                text="I’m Bhavya Patel."
                 delay={0.1}
                 className="block mb-6 font-display font-medium text-4xl md:text-6xl leading-[1.02] tracking-[-0.05em] text-[var(--foreground)] text-balance"
               />
               <motion.p {...rise(0.45)} className="mb-8 max-w-xl font-sans text-lg md:text-xl leading-relaxed tracking-tight text-pretty">
-                <span className="text-[var(--foreground)]">I build software that helps people make sense of complex systems and data.</span>{" "}
-                <span className="text-[#8a91a0]">My project work spans AI reliability, real-time observability, and local document retrieval.</span>
+                <span className="text-[var(--foreground)]">I study computer science at Vanderbilt University in Nashville.</span>{" "}
+                <span className="text-muted-foreground">I like building tools that explain what happened when a service failed or why an AI agent took an action.</span>
               </motion.p>
               <motion.div {...rise(0.6)} className="flex flex-wrap items-center gap-4">
                 <Link href="/projects" className="shine group inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-[#f2f3f6] font-sans font-semibold text-sm text-[#05090C]">
                   Explore my work <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                 </Link>
-                <Link href="/now" className="inline-flex items-center gap-2 px-7 py-2.5 border border-[var(--border)] rounded-full font-sans font-medium text-sm text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--foreground)] transition-all">
+                <Link href="/now" className="inline-flex items-center gap-2 px-7 py-2.5 border border-[var(--border)] rounded-full font-sans font-medium text-sm text-muted-foreground hover:text-[var(--foreground)] hover:border-[var(--foreground)] transition-all">
                   What I&apos;m up to
                 </Link>
               </motion.div>
@@ -93,8 +93,8 @@ export default function AboutPage() {
                 transition={{ duration: 0.6, ease, delay: i * 0.1 }}
               >
                 <SpotlightCard className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6">
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8a91a0]">{s.label}</dt>
-                  <dd className="mt-2 font-display text-5xl font-medium tracking-[-0.05em] text-[var(--foreground)]">
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">{s.label}</dt>
+                  <dd className="mt-2 font-display text-5xl font-medium tracking-[-0.05em] text-[#ffd29c]">
                     <CountUp to={s.value} decimals={s.decimals} duration={s.value > 100 ? 1.8 : 1.2} />
                   </dd>
                 </SpotlightCard>
@@ -105,11 +105,11 @@ export default function AboutPage() {
       </section>
 
       {/* Timeline */}
-      <section className="py-20 px-6 md:py-32">
+      <section className="py-12 px-6 md:py-20">
         <div className="max-w-4xl mx-auto">
           <div className="mb-16 text-center">
             <span className="font-mono text-xs font-medium text-[var(--accent)] uppercase tracking-[0.18em]">Profile</span>
-            <SplitReveal as="h2" inView text="The short version" className="block mt-4 font-display font-light text-4xl md:text-6xl leading-[1.1] text-[var(--foreground)] text-balance" />
+            <SplitReveal as="h2" inView text="Background and skills" className="block mt-4 font-display font-light text-4xl md:text-6xl leading-[1.1] text-[var(--foreground)] text-balance" />
           </div>
 
           <ol className="relative pl-10 md:pl-14">
@@ -142,7 +142,7 @@ export default function AboutPage() {
           </ol>
 
           <div className="mt-20 pt-12 border-t border-[var(--border)] text-center">
-            <p className="font-sans text-[var(--muted)] leading-relaxed max-w-2xl mx-auto">
+            <p className="font-sans text-muted-foreground leading-relaxed max-w-2xl mx-auto">
               Reach out if you would like to discuss a project or an opportunity.
             </p>
             <Link href="/contact" className="group inline-flex items-center gap-2 mt-6 font-sans text-sm font-medium text-[var(--accent)]">

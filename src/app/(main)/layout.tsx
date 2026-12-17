@@ -9,7 +9,7 @@ export default function MainLayout({
   return (
     <div className="flex min-h-screen flex-col">
       <Navigation />
-      <main className="flex-1 pt-16">{children}</main>
+      <main id="main" tabIndex={-1} className="flex-1 pt-16">{children}</main>
       <Footer />
     </div>
   );
